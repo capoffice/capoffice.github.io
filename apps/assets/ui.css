@@ -82,6 +82,7 @@
   color: var(--text); display: inline-flex; align-items: center; gap: 9px;
 }
 .kb-doctitle h1 svg { flex-shrink: 0; }
+.kb-doctitle h1 > svg, .kb-doctitle h1 > img { width: 24px; height: 24px; flex-shrink: 0; }
 .kb-doctitle .meta { margin-top: 4px; font-size: var(--fs-small); color: var(--text-muted); font-family: var(--font-mono); }
 
 /* ── Cards ─────────────────────────────────────────────────────────────────── */

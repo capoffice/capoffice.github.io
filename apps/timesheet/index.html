@@ -213,7 +213,7 @@ function dateRange(from, to) {
 // ========== CONFIG ==========
 let CFG;
 async function loadConfig() {
-  CFG = await loadYamlConfig();
+  [CFG, NAV] = await Promise.all([loadYamlConfig(), loadNavItems('../config.yml')]);
   normaliseConfig();
   applyAccent(CFG);
 }
@@ -723,6 +723,7 @@ function renderSignatureArea(wrap) {
 
 // ========== RENDER ==========
 let validationResult = null;
+let NAV = { apps: [], links: [] };   // root config's apps/links, for the apps menu
 
 function buildChipStyle(tag, attrs, cObj, code, totalRowsForDay) {
   let border, bg, text;
@@ -747,30 +748,17 @@ function render() {
   app.innerHTML = '';
   const wrap = el('div', {className:'kb-wrap'});
 
-  // ── Toolbar
-  const toolbar = el('div', {className:'kb-toolbar'});
-
-  const langSeg = el('select', {className:'kb-select', 'aria-label': 'Language'});
-  (CFG.languages || [{code:'en', display:'English'}]).forEach(l => {
-    langSeg.appendChild(el('option', {value: l.code, ...(state.lang === l.code ? {selected:''} : {})}, l.display));
-  });
-  langSeg.addEventListener('change', () => {
-    state.lang = langSeg.value;
-    applyLang(state.lang);
-    localStorage.setItem('timesheet-lang', langSeg.value);
-    scheduleAutoSave();
-    render();
-  });
-
-  // Font size — A− / A+ control (built by app.js, drives --font-scale)
-  const { seg: sizeSeg, label: szLabel } = makeSizeControl();
-
-  // Theme + About icon buttons (built by app.js)
-  const themeBtn = makeThemeButton();
-  const aboutBtn = makeAboutButton(showAboutModal);
-
-  toolbar.append(langSeg, el('div', {className:'spacer'}), sizeSeg, szLabel, themeBtn, aboutBtn);
-  wrap.appendChild(toolbar);
+  // ── Toolbar (shared standard: apps menu · language · ··· · size · theme · about)
+  wrap.appendChild(makeToolbar({
+    nav: NAV, languages: CFG.languages, lang: state.lang, onAbout: showAboutModal,
+    onLang: value => {
+      state.lang = value;
+      applyLang(state.lang);
+      localStorage.setItem('timesheet-lang', value);
+      scheduleAutoSave();
+      render();
+    },
+  }));
 
   // ── Document header
   const hdr = el('div', {className:'kb-header'});
@@ -801,14 +789,12 @@ function render() {
     brand.append(tile, orgEl);
   }
 
-  const docTitle = el('div', {className:'kb-doctitle'});
-  const h1 = el('h1');
-  h1.innerHTML = `<svg width="24" height="24" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--accent)"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M24 16 V24 L30 27.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>timesheet`;
+  const docTitle = makeDocTitle('timesheet', TS_APP_ICON.replace(/ style="[^"]*"/, ''));
   const metaDiv = el('div', {className:'meta'});
   metaDiv.textContent = (state.periodFrom && state.periodTo)
     ? `${fmtDate(state.periodFrom, state.lang)} – ${fmtDate(state.periodTo, state.lang)}`
     : '—';
-  docTitle.append(h1, metaDiv);
+  docTitle.append(metaDiv);
   hdr.append(brand, docTitle);
   wrap.appendChild(hdr);
 

@@ -69,29 +69,8 @@
 <body>
 <div class="kb-wrap">
 
-  <!-- Utility toolbar -->
-  <div class="kb-toolbar" id="lang-bar">
-    <div id="nav-menu-slot"></div>
-    <div class="spacer"></div>
-    <div class="kb-seg" role="group" aria-label="Text size">
-      <button id="sz-down" onclick="bumpFontScale(-1)" aria-label="Smaller text">A−</button>
-      <button id="sz-up"   onclick="bumpFontScale(1)"  aria-label="Larger text">A+</button>
-    </div>
-    <span id="sz-label" class="kb-sz-label">100%</span>
-    <button class="kb-iconbtn kb-theme-btn" id="btn-theme" onclick="toggleTheme()" title="Toggle light/dark" aria-label="Toggle dark mode">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-      </svg>
-    </button>
-    <button class="kb-iconbtn" id="btn-about" onclick="openAbout()" aria-label="About" style="display:none">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
-      </svg>
-    </button>
-    <div id="lang-part" style="display:none">
-      <select id="lang-sel" class="kb-select" aria-label="Language"></select>
-    </div>
-  </div>
+  <!-- Utility toolbar (built by buildLangBar() → makeToolbar in app.js) -->
+  <div id="toolbar-slot"></div>
 
   <!-- Document header (brand + title built by buildHeader() after config loads) -->
   <header class="kb-header">
@@ -207,7 +186,6 @@ async function loadCfg() {
 async function boot() {
   applyAccent(cfg);
   await applyMdcmsTheme(cfg, '../');
-  document.getElementById("nav-menu-slot").appendChild(makeNavMenu(NAV));
   buildLangBar();
   buildHeader();
   buildForm();
@@ -245,7 +223,7 @@ function buildHeader() {
   document.getElementById("hdr-brand").replaceWith(brand);
 
   const titleEl = document.getElementById("inv-title");
-  titleEl.innerHTML = LOGO_SVG.replace("<svg ", '<svg width="24" height="24" ') + h(t("invoice"));
+  titleEl.innerHTML = LOGO_SVG.replace("<svg ", '<svg width="24" height="24" ') + "invoice";
   updateInvMeta();
 }
 
@@ -259,27 +237,23 @@ function updateInvMeta() {
 // Text-size control drives the shared --font-scale token (see app.js).
 
 // ── Language bar ──────────────────────────────────────────────────────────────
+// Standard toolbar: [apps menu] [language] ··· [A− A+] % [theme] [about]
 function buildLangBar() {
   initFontScale();
-  if (cfg.about) {
-    const btn = document.getElementById("btn-about");
-    if (btn) btn.style.display = "";
-  }
-  const langs = cfg.languages || [{ code: cfg["default-code"], name: cfg["default-name"] }];
-  if (langs.length < 2) return;
-  const part = document.getElementById("lang-part");
-  if (part) part.style.display = "";
-  const sel = document.getElementById("lang-sel");
-  sel.innerHTML = langs.map(l =>
-    `<option value="${h(l.code)}" ${l.code === lang ? "selected" : ""}>${h(l.name)}</option>`
-  ).join("");
-  sel.addEventListener("change", e => {
-    lang = e.target.value;
-    const ld = langs.find(l => l.code === lang);
-    document.documentElement.lang = lang;
-    document.documentElement.dir  = ld?.direction || "ltr";
-    relabel();
+  const langs = cfg.languages || [];
+  const bar = makeToolbar({
+    nav: NAV, languages: langs, lang,
+    onAbout: cfg.about ? openAbout : null,
+    onLang: code => {
+      lang = code;
+      const ld = langs.find(l => l.code === lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir  = ld?.direction || "ltr";
+      relabel();
+    },
   });
+  bar.id = "lang-bar";
+  document.getElementById("toolbar-slot").replaceWith(bar);
 }
 
 // ── Build form ────────────────────────────────────────────────────────────────

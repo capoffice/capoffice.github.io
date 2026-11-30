@@ -280,5 +280,5 @@ localisation:
 fixedfxrate:
   - currency1: USD
     currency2: THB
-    fxrate: 32.93              # X THB per USD
-    fxratedate: "2026-10-07"   # date rate was announced
+    fxrate: 33.10              # X THB per USD
+    fxratedate: "2026-11-30"   # date rate was announced

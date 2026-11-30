@@ -1058,13 +1058,53 @@ function makeLangSelect(languages, current, onChange) {
   const sel = el('select', { className: 'kb-select', 'aria-label': 'Language' });
   langs.forEach(l => {
     const code = typeof l === 'object' ? l.code : l;
-    const name = (typeof l === 'object' && l.name) || code;
+    const name = (typeof l === 'object' && (l.name || l.display)) || code;
     const o = el('option', { value: code }, name);
     if (code === current) o.selected = true;
     sel.appendChild(o);
   });
   sel.addEventListener('change', () => onChange(sel.value));
   return sel;
+}
+
+/* ── Standard app chrome: toolbar + document title ─────────────────────────── */
+/** The toolbar every app shows, always in this order:
+ *    [☰ apps menu] [Language ▾]  ··········  [A− A+] 100% [theme] [about]
+ *  nav       — { apps, links } from loadNavItems / kbFilterNavItems; the menu
+ *              hides itself when both lists are empty.
+ *  languages — the localisation `languages:` list. The dropdown only appears
+ *              with two or more languages (see makeLangSelect).
+ *  lang, onLang(code) — the current language and its change handler.
+ *  onAbout   — About handler; the About button is left out when absent. */
+function makeToolbar({ nav, languages, lang, onLang, onAbout } = {}) {
+  const bar = el('div', { className: 'kb-toolbar' });
+  bar.appendChild(makeNavMenu(nav));
+  const langSel = makeLangSelect(languages, lang, onLang || (() => {}));
+  if (langSel) bar.appendChild(langSel);
+  const { seg, label } = makeSizeControl();
+  bar.append(el('div', { className: 'spacer' }), seg, label, makeThemeButton());
+  if (onAbout) bar.appendChild(makeAboutButton(onAbout));
+  return bar;
+}
+
+/** The document title at the right of every app header:
+ *    [app icon] product id   — lowercase, e.g. "timesheet", "staffdossier".
+ *  icon is inline SVG markup or an image URL; when omitted, the page's own
+ *  SVG favicon is used (works for inlined data: favicons too). */
+function makeDocTitle(productId, icon) {
+  if (icon === undefined) {
+    const fav = document.querySelector('link[rel~="icon"][type="image/svg+xml"]');
+    icon = fav ? fav.href : null;
+  }
+  const wrap = el('div', { className: 'kb-doctitle' });
+  const h1 = el('h1');
+  if (icon) {
+    if (/^\s*</.test(icon)) h1.innerHTML = icon;
+    else h1.appendChild(el('img', { src: icon, alt: '' }));
+  }
+  h1.appendChild(document.createTextNode(productId));
+  wrap.appendChild(h1);
+  return wrap;
 }
 
 /* ── Tabs ──────────────────────────────────────────────────────────────── */

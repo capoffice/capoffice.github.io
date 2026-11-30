@@ -14,8 +14,11 @@
 <meta name="theme-color" content="#2f6fed">
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://unpkg.com/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<!-- Shared runtime: only its standard toolbar (makeToolbar) and doc title
+     (makeDocTitle) are used here; the app's own helpers live in its IIFE. -->
+<script src="../assets/app.js"></script>
 <script>
-  (function(){var t=localStorage.getItem('reimb-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();
+  (function(){var t=localStorage.getItem('kb-theme')||localStorage.getItem('reimb-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();
 </script>
 <style>
 /* ── Fonts ────────────────────────────────────────────────────────────────── */
@@ -138,6 +141,16 @@ body{
   border-radius:var(--radius-sm);color:var(--text-muted);cursor:pointer;
 }
 .kb-iconbtn:hover{color:var(--accent);border-color:var(--accent-border);}
+.kb-toolbar .kb-select{width:auto;padding:5px 28px 5px 8px;font-size:var(--fs-small);font-weight:600;color:var(--text-muted);}
+.kb-toolbar .kb-select:hover{color:var(--text);}
+.kb-sz-label{font-size:12px;color:var(--text-muted);font-family:var(--font-mono);}
+/* Apps menu (mirrors ../assets/ui.css .kb-navmenu) */
+.kb-navmenu{position:relative;}
+.kb-navmenu__menu{position:absolute;top:calc(100% + 6px);left:0;z-index:50;min-width:200px;max-width:300px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:6px;}
+.kb-navmenu__menu[hidden]{display:none;}
+.kb-navmenu__item{display:block;padding:8px 10px;border-radius:4px;font-size:var(--fs-small);font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap;}
+.kb-navmenu__item:hover{background:var(--accent-soft);color:var(--accent);}
+.kb-navmenu__sep{height:1px;background:var(--border);margin:6px 4px;}
 
 /* ── Document header ──────────────────────────────────────────────────────── */
 .kb-header{
@@ -344,6 +357,7 @@ body{
 /* ── App wordmark (toolbar left) ──────────────────────────────────────────── */
 .kb-doctitle h1{display:inline-flex;align-items:center;gap:9px;}
 .kb-doctitle h1 svg{flex-shrink:0;}
+.kb-doctitle h1 > svg,.kb-doctitle h1 > img{width:24px;height:24px;flex-shrink:0;}
 
 /* ── Loading ──────────────────────────────────────────────────────────────── */
 .kb-loading{text-align:center;padding:80px;color:var(--text-muted);}
@@ -512,8 +526,10 @@ function showAboutModal() {
 
 // ========== CONFIG ==========
 let CFG;
+let NAV = { apps: [], links: [] };   // root config's apps/links, for the apps menu
 async function loadConfig() {
-  const res = await fetch('config.yml');
+  const [res, nav] = await Promise.all([fetch('config.yml'), loadNavItems('../config.yml')]);
+  NAV = nav;
   if (!res.ok) throw new Error('Cannot load config.yml');
   CFG = jsyaml.load(await res.text());
   normaliseConfig();
@@ -773,68 +789,16 @@ function render() {
   const valBox = el('div', {id:'val-box'});
   wrap.appendChild(valBox);
 
-  // ── Toolbar ──────────────────────────────────────────────────────────────
-  const toolbar = el('div', {className:'kb-toolbar'});
-
-  // Language selector (only when CFG.languages has >1 entry) — goes first
-  if (Array.isArray(CFG.languages) && CFG.languages.length > 1) {
-    const langSel = el('select', {className:'kb-select', 'aria-label':'Language', style:'width:auto;padding:5px 28px 5px 8px;font-size:var(--fs-small)'});
-    CFG.languages.forEach(lang => {
-      const code = typeof lang === 'object' ? lang.code : lang;
-      const name = typeof lang === 'object' ? lang.name : lang;
-      langSel.appendChild(el('option', {value: code, ...(state.lang === code ? {selected:''} : {})}, name));
-    });
-    langSel.addEventListener('change', () => {
-      state.lang = langSel.value;
+  // ── Toolbar (shared standard from ../assets/app.js) ────────────────────────
+  wrap.appendChild(makeToolbar({
+    nav: NAV, languages: CFG.languages, lang: state.lang, onAbout: showAboutModal,
+    onLang: value => {
+      state.lang = value;
       localStorage.setItem('reimb-lang', state.lang);
       applyLang(state.lang);
       render();
-    });
-    toolbar.appendChild(langSel);
-  }
-
-  toolbar.appendChild(el('div', {className:'spacer'}));
-
-  // Font size — A− / A+ with a live % label
-  const scales = [0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5];
-  let scaleIdx = 5; // default: 100%
-  const szLabel = el('span', {style:'font-size:12px;color:var(--text-muted);font-family:var(--font-mono)'}, '100%');
-  const sizeSeg = el('div', {className:'kb-seg', role:'group', 'aria-label':'Text size'});
-  const szDown = el('button', {type:'button', 'aria-label':'Smaller text'}, 'A−');
-  const szUp   = el('button', {type:'button', 'aria-label':'Larger text'},  'A+');
-  function applyScale() {
-    szDown.disabled = scaleIdx === 0;
-    szUp.disabled   = scaleIdx === scales.length - 1;
-    document.documentElement.style.setProperty('--font-scale', scales[scaleIdx]);
-    szLabel.textContent = Math.round(scales[scaleIdx] * 100) + '%';
-  }
-  szDown.addEventListener('click', () => { if (scaleIdx > 0)               { scaleIdx--; applyScale(); } });
-  szUp.addEventListener('click',   () => { if (scaleIdx < scales.length-1) { scaleIdx++; applyScale(); } });
-  sizeSeg.append(szDown, szUp);
-  toolbar.appendChild(sizeSeg);
-  toolbar.appendChild(szLabel);
-
-  // Theme toggle (single icon button: moon = light mode, sun = dark mode)
-  const themeBtn = el('button', {className:'kb-iconbtn', type:'button', 'aria-label':'Toggle theme'});
-  const moonSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
-  const sunSVG  = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`;
-  const currentTheme = () => document.documentElement.getAttribute('data-theme') ||
-    (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
-  const updateThemeBtn = () => { themeBtn.innerHTML = currentTheme() === 'dark' ? sunSVG : moonSVG; };
-  updateThemeBtn();
-  themeBtn.addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('reimb-theme', next);
-    updateThemeBtn();
-  });
-  toolbar.appendChild(themeBtn);
-
-  // About
-  const aboutBtn = el('button', {className:'kb-iconbtn', type:'button', 'aria-label':'About', onClick: showAboutModal});
-  aboutBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>`;
-  toolbar.appendChild(aboutBtn);
-  wrap.appendChild(toolbar);
+    },
+  }));
 
   // ── Header ────────────────────────────────────────────────────────────────
   const hdr = el('div', {className:'kb-header'});
@@ -863,9 +827,7 @@ function render() {
     brand.append(tile, orgSpan);
   }
 
-  const docTitle = el('div', {className:'kb-doctitle'});
-  const h1 = el('h1');
-  h1.innerHTML = `<svg width="24" height="24" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--accent)"/><rect x="7.5" y="14" width="33" height="20" rx="3.2" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="24" cy="24" r="4.6" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M12.7 21.4V26.6M35.3 21.4V26.6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>reimburse`;
+  const docTitle = makeDocTitle('reimburse', `<svg width="24" height="24" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--accent)"/><rect x="7.5" y="14" width="33" height="20" rx="3.2" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="24" cy="24" r="4.6" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M12.7 21.4V26.6M35.3 21.4V26.6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`);
   const periodMeta = el('div', {className:'meta'});
   function fmtPeriodDate(iso) {
     const [y, m, d] = iso.split('-').map(Number);
@@ -879,7 +841,7 @@ function render() {
     else periodMeta.textContent = '';
   }
   updatePeriodMeta();
-  docTitle.append(h1, periodMeta);
+  docTitle.append(periodMeta);
   hdr.append(brand, docTitle);
   wrap.appendChild(hdr);
 
@@ -1832,6 +1794,7 @@ async function onSave() {
 async function init() {
   try {
     await loadConfig();
+    initFontScale();   // shared text size (kb-font-scale), same as every other app
     state.lang = localStorage.getItem('reimb-lang') || CFG['default-code'] || 'en';
     applyLang(state.lang);
     await initDB();
