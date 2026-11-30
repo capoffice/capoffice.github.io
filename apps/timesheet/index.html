@@ -1436,7 +1436,7 @@ async function generatePDF() {
   const COL = multiBill
     ? [0, W*0.11, W*0.19, W*0.27, W*0.40, W*0.88]
     : [0, W*0.12, W*0.21, W*0.30, W*0.43, W*0.88];
-  const COL_BILL = W * 0.65;
+  const COL_BILL = W * 0.765;   // billing code: 11.5% of the width; description gets the rest
 
   function drawContHeader() {
     pg.drawText(CFG.organization || 'kbenestad.timesheet', {x: M.left, y, size: szBody, font: fontBold, color: ink});
@@ -1576,7 +1576,10 @@ async function generatePDF() {
       }
 
       if (multiBill && row.billing && rowCounts(row)) {
-        pg.drawText(truncate(row.billing, fontBody, szSm, COL[5] - COL_BILL - 6), {x: TX + COL_BILL, y: textY, size: szSm, font: fontBody, color: textColor});
+        // Runs up to just before the (right-aligned) hours figure, not the hours
+        // column's left edge, so typical codes print in full in the narrow column.
+        const billMaxW = (M.left + W - RPAD_HRS - fontBold.widthOfTextAtSize('00:00', szBody) - 8) - (TX + COL_BILL);
+        pg.drawText(truncate(row.billing, fontBody, szSm, billMaxW), {x: TX + COL_BILL, y: textY, size: szSm, font: fontBody, color: textColor});
       }
 
       const mins = calcRowMins(row);
