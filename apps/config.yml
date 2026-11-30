@@ -1,0 +1,59 @@
+# =============================================================================
+# Root config — org-wide settings and navigation
+# =============================================================================
+
+# Organisation (shown in the page header)
+organization: Center for Asylum Protection              # leave blank to show kBenestad wordmark
+logo: yes                   # yes|no — place logo.png or logo.jpg in assets/
+tagline:                   # subtitle shown below org name
+
+# Branding
+accent-colour: "#2f6fed"
+
+# Apps — paths relative to this folder
+apps:
+  - name: Invoice
+    href: invoice/
+    description: Invoice generator
+  - name: Reimburse
+    href: reimburse/
+    description: Generate expense reports
+#  - name: Timesheet
+#    href: timesheet/
+#    description: Timesheets by employee type with signatures
+  - name: Contact Manager
+    href: contactmanager/
+    description: Share contact book for CAP
+  - name: Staff Dossier
+    href: staffdossier/
+    description: Manage staff files
+  - name: ID Card Reader
+    href: idcardreader/
+    description: Digitise UNHCR ID cards
+  - name: MD-CMS Editor
+    href: mdcmseditor/
+    description: Generate proper Markdown for MD-CMS
+  - name: Fund Ledger
+    description: Manage donations.
+    href: fundledger/
+
+# External links (open in a new tab)
+links:
+  - name: pdf.capthailand.org
+    href: https://pdf.capthailand.org/
+    description: Private PDF editor for CAP
+  - name: Staff Hub
+    href: https://staffhub.capthailand.org/
+    description: Sharepoint portal for reception
+  - name: Legal Hub
+    href: https://legalhub.capthailand.org/
+    description: Sharepoint portal for reception
+  - name: Website
+    href: https://www.capthailand.org/
+    description: CAP's main website
+  - name: Website
+    href: https://mdw.capthailand.org/
+    description: CAP's website, optimised for mobile and translated
+  - name: GitHub
+    href: https://github.com/kbenestad/bizdocs
+    description: Source code and issue tracker
