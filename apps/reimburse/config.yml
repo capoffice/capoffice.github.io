@@ -93,15 +93,6 @@ localisation:
     - code: en
       name: English
       direction: ltr
-    - code: de
-      name: Deutsch
-      direction: ltr
-    - code: fr
-      name: Français
-      direction: ltr
-    - code: es
-      name: Español
-      direction: ltr
 
   # ── English ────────────────────────────────────────────────────────────────
   en:
