@@ -1,0 +1,284 @@
+# =============================================================================
+# Invoice App — Configuration
+# =============================================================================
+
+# ── Dependencies ───────────────────────────────────────────────────────────
+# CDN libraries loaded dynamically after this file parses — swap `url` to
+# point at a local vendored copy instead of the CDN without touching
+# index.html; drop/blank `integrity` when doing so (a local file won't match
+# the CDN's SRI hash). See ../docs/dependencies.md for the current versions/hashes.
+# Note: js-yaml itself stays hardcoded in index.html's <head> — it's needed
+# to fetch and parse this very file, so it can't be config-driven.
+dependencies:
+  jspdf:
+    url: "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+    integrity: "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"
+
+# Organization
+organization: Center for Asylum Protection                # leave blank to show kBenestad wordmark
+logo: yes                     # yes|no — if yes, loads assets/logo.png or logo.jpg
+logo-maxwidth: 7.5             # cm — maximum logo width on PDF
+tagline:                     # subtitle shown below org name
+
+# Page setupf
+paper-format: a4             # a4 or letter
+
+# PDF output language: default (the first defined language) or user-selected (follow the UI)
+output-language: default
+
+# Typography
+# Standard fonts: Helvetica, Times, Courier (plus Bold/Italic variants)
+# Custom: place a .ttf file in assets/ and use the filename (e.g. "assets/MyFont.ttf")
+font-body: Helvetica
+font-heading: Helvetica
+font-monospace: Courier
+font-size: 10                # base font size in pt for PDF
+
+# Branding
+accent-colour: "#2f6fed"
+
+# ── Payment info visibility ───────────────────────────────────────────────────
+# Set to true to hide the payment info panel entirely (useful if payment info
+# should not appear on invoices, e.g. per company policy).
+hide-payment-info: true
+
+# ── Date format ───────────────────────────────────────────────────────────────
+# Tokens: d=day, dd=day(0-padded), M=month, MM=month(0-padded),
+#         MMM=short month name, MMMM=full month name, YY=2-digit year, YYYY=4-digit year
+date-format: "d MMMM YYYY"
+
+# ── Tax types (user builds tax lines; these are the label options) ─────────────
+tax-types:
+  - key: withholding
+  - key: other
+
+# ── Units of measure ──────────────────────────────────────────────────────────
+uom:
+  - code: EA
+  - code: HR
+  - code: DY
+  - code: WK
+  - code: MO
+  - code: LS
+
+# ── Predefined recipients (charge-to) ─────────────────────────────────────────
+charge-to:
+  - display: PSPF
+    name: People Serving People Foundation
+    address1: Office E 6F Phayathai Plaza
+    address2: 128/58 Phaya Thai Rd.
+    address3: Thung Phaya Thai, Rathcathewi
+    address4: Bangkok 10400
+    country: TH
+    phone: "+66-(0)2 662 8510"
+    email: info@pspfoundation.org
+    vat-id: 
+    reg-no: 
+    currency: THB
+    project-codes:
+      - 600 - RPP-CDA
+      - 601 - CSD-VLT
+      - 603 - RPP-LA
+      - 608 - CSD-GF
+      - Local Fund - ICC
+      - Local Fund - SAWF
+      - Local Fund - APRRN
+      - 645-RPP-BF-II
+      - 646-CSD-FH-II
+  - display: BPSOS
+    name: Boat People SOS, Inc.
+    address1: 6066 Leesburg Pike, Suite 100
+    address2: Falls Church, 
+    address3: Virginia, 22041-2334
+    address4: ""
+    country: US
+    phone: "+1-703 538 2190"
+    email: ""
+    vat-id: ""
+    reg-no: ""
+    currency: USD
+    project-codes:
+      - 600 - RPP-CDA
+      - 601 - CSD-VLT
+      - 603 - RPP-LA
+      - 608 - CSD-GF
+      - Local Fund - ICC
+      - Local Fund - SAWF
+      - Local Fund - APRRN
+      - 645-RPP-BF-II
+      - 646-CSD-FH-II
+
+# ── Project codes ──────────────────────────────────────────────────────────────
+# General project codes for all recipients
+#project-codes:
+#  - ###NONE DEFINED 
+
+# ── Predefined products / services ────────────────────────────────────────────
+products:
+  - code: IP-RECEPTION
+    uom: HR
+    price: 100.00
+  - code: TRANSPORTATION
+    uom: DY
+    price: 200.00
+  - code: LUNCH
+    uom: DY
+    price: 80
+  - code: LA-MONTH
+    uom: MO
+    qty: 1
+    price: 0.00
+  - code: REIMBURSEMENT
+    uom: LS
+    qty: 1
+    price: 0.00
+  - code: PIT
+    uom: LS
+    qty: 1
+    price: 0.00
+  - code: SSOC
+    uom: LS
+    qty: 1
+
+# ── Foreign currency options ───────────────────────────────────────────────────
+currencies:
+  - USD
+  - THB
+
+# ── Localisation ──────────────────────────────────────────────────────────────
+localisation:
+  default-language: en
+
+  # ── Language declarations ──────────────────────────────────────────────────
+  languages:
+    - code: en
+      name: English
+      direction: ltr
+
+   # ── English ────────────────────────────────────────────────────────────────
+  en:
+    # Optional. Remove about from all language sections to hide the ⓘ button and footer link.
+    about:
+      title: "About"
+      btn-close: "Close"
+      content: |
+        ### Invoice Generator
+        A single-file browser app for generating freelance invoices as PDF.
+        No backend, no build step — just a browser and a config file.
+
+        **Source:** [kbenestad/invoice](https://github.com/kbenestad/invoice)
+        **Docs:** [docs.benestad.net/invoice](https://docs.benestad.net/invoice)
+
+        &copy; 2026 Kristian Benestad. Licensed under the Apache 2 license.
+    tax-types:
+      vat: VAT
+      gst: GST
+      sales-tax: Sales Tax
+      withholding: Withholding Tax
+      other: Other Tax
+    uom:
+      EA: Each
+      HR: Hour
+      DY: Day
+      WK: Week
+      MO: Month
+      LS: Lump Sum
+    products:    
+      IP-RECEPTION: Interpreter stipend
+      TRANSPORTATION: Transport stipend
+      LUNCH: Lunch stipend
+      LA-MONTH: Legal advisor stipend
+      REIMBURSEMENT: Reimbursement (see separate sheet)
+      PIT: Personal Income Tax withheld
+      SSOC: Social Security Contribution withheld
+
+    ui:
+      language: Language
+      invoice: INVOICE
+      sender-name: Issuer
+      sender-address1: Address Line 1
+      sender-address2: Address Line 2
+      sender-address3: Address Line 3
+      sender-address4: Address Line 4
+      sender-country: Country
+      sender-phone: Phone
+      sender-email: Email
+      charge-to: "Charge to"
+      charge-to-name: Organisation / Name
+      charge-to-address1: Address Line 1
+      charge-to-address2: Address Line 2
+      charge-to-address3: Address Line 3
+      charge-to-address4: Address Line 4
+      charge-to-country: Country
+      charge-to-phone: Phone
+      charge-to-email: Email
+      vat-id: VAT / Tax ID
+      registration-no: "Registration no."
+      invoice-date: Invoice date
+      project-code: Project code
+      invoice-no: "Invoice no."
+      qty: QTY
+      uom: UOM
+      description: Description
+      price: Unit Price
+      line-total: Line Total
+      foreign-currency: Foreign currency
+      currency-code: Foreign currency code
+      exchange-rate: Exchange rate
+      per-item: Price per item in
+      total-foreign: Line total in
+      add-line: "+ Add new line"
+      subtotal: Subtotal
+      doc-title: invoice
+      tax-section: Tax
+      tax-rate-type: "Rate & type"
+      tax-amount-col: Amount
+      summary-section: Summary
+      fx-per: per
+      tax: Tax
+      paid: Paid
+      to-pay: To Pay
+      save: Save
+      validate: Validate
+      val-ok-head: "All good."
+      val-ok: "The form is ready to download."
+      val-errors-head: "Please fix the following:"
+      val-invoice-no: Invoice number is required
+      val-from-name: Sender name is required
+      val-charge-to: Charge-to is required
+      val-lines: At least one line item is required
+      generate-invoice: Download Invoice
+      other: Other
+      select: "— Select —"
+      yes: "Yes"
+      no-option: "No"
+      invoice-currency: Invoice currency
+      add-tax: "+ Add new tax"
+      tax-pct: "%"
+      tax-amount: Amount
+      converted-from: Converted from
+      download-pdf: "Download PDF"
+      close: Close
+      invoice-lines: Invoice Lines
+      sender-section: From
+      invoice-details-section: Invoice Details
+      payment: Payment
+      payment-terms: Payment terms
+      payment-days: days
+      pay-by: Pay by
+      account-holder: Account holder
+      account-no: "Account no. (BBAN/IBAN)"
+      bank-bic: "Bank / BIC (Swift code)"
+      bank-address: Bank address
+      payment-ref: Please use reference
+      reset-lines: Reset invoice lines
+      fixed-fx-note: "This currency conversion rate was last updated on {date}."
+      
+# ── Fixed exchange rates ───────────────────────────────────────────────────────
+# fxrate reads as: 1 currency1 = X fxrate currency2.
+# One entry covers both directions (the app inverts it automatically).
+fixedfxrate:
+  - currency1: USD
+    currency2: THB
+    fxrate: 32.93              # X THB per USD
+    fxratedate: "2026-10-07"   # date rate was announced

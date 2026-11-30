@@ -1,0 +1,202 @@
+# =============================================================================
+# Reimbursement Form — Configuration
+# =============================================================================
+
+# Organization
+organization: People Serving People Foundation                # leave blank to show kBenestad wordmark
+logo: yes                     # yes|no — if yes, loads assets/logo.png or logo.jpg
+logo-maxwidth: 7.5            # cm — maximum logo width on PDF
+tagline:                      # subtitle shown below org name
+
+# Page setup
+page-size: A4                # A4 or letter
+
+# PDF output language: default (the first defined language) or user-selected (follow the UI)
+output-language: default
+
+# Typography
+# Standard fonts: Helvetica, Times, Courier (plus Bold/Italic variants)
+# Custom: place a .ttf file in assets/ and use the filename (e.g. "assets/MyFont.ttf")
+font-body: Helvetica
+font-heading: Helvetica
+font-monospace: Courier
+font-size: 10                # base font size in pt for PDF
+
+# Branding
+accent-colour: "#2f6fed"
+
+# Form text (appears on PDF)
+intro: ""
+footer: "Confidential"
+
+# Base currency (ISO code — must appear in currencies list)
+currency-base: USD
+
+# Available currencies
+currencies:
+  - code: USD
+  - code: THB
+
+# Account codes (shown in dropdown)
+accounts:
+  - "Advertising & Promotion: Newspaper"
+  - "Advertising & Promotion: Promotion Materials"
+  - "Advertising & Promotion: Radio & TV"
+  - "Communication (Tel,Web,T1/DSL)"
+  - "Contracted Services: Consulting"
+  - "Contracted Services: Others"
+  - "Donation Expenses"
+  - "Equipment Rental"
+  - "Membership & Subscription"
+  - "Minor Equipments"
+  - "Miscellaneous Expenses"
+  - "Postage & Shipping"
+  - "Printing & Binding"
+  - "Prog. Activities: Conferences"
+  - "Prog. Activities: Field Trip"
+  - "Prog. Activities: Others"
+  - "Prog. Activities: Workshop"
+  - "Repair & Maintenance"
+  - "Supplies & Materials: Educational Supplies"
+  - "Supplies & Materials: Office Supplies"
+  - "Supplies & Materials: Softwares"
+  - "Training: Lodging"
+  - "Training: Materials"
+  - "Training: Meal/Per Diem"
+  - "Training: Registration fee"
+  - "Training: Transportation"
+  - "Travel: Lodging"
+  - "Travel: Meal/Per Diem"
+  - "Travel: Transportation"
+  - "Volunteers Reimbursement"
+  - "Service Expenses"
+
+# Programs (shown in dropdown — "Other" adds a text field)
+programs:
+  - "600 - RPP-CDA"
+  - "601 - CSD-VLT"
+  - "603 - RPP-LA"
+  - "608 - CSD-GF"
+  - "Local Fund - ICC"
+  - "Local Fund - SAWF"
+  - "Local Fund - APRRN"
+  - "645-RPP-BF-II"
+  - "646-CSD-FH-II"
+  - Other
+
+# ── Localisation ──────────────────────────────────────────────────────────────
+localisation:
+  default-language: en
+
+  # ── Language declarations ──────────────────────────────────────────────────
+  languages:
+    - code: en
+      name: English
+      direction: ltr
+    - code: de
+      name: Deutsch
+      direction: ltr
+    - code: fr
+      name: Français
+      direction: ltr
+    - code: es
+      name: Español
+      direction: ltr
+
+  # ── English ────────────────────────────────────────────────────────────────
+  en:
+    # About modal (shown when "About" is clicked in the footer)
+    about:
+      title: "About This Form"
+      button: "Close"
+      content: |
+        This reimbursement form lets you collect expense data and generate a PDF with attached receipts.
+
+        
+        **Source code:** [kbenestad/reimburse](https://github.com/kbenestad/reimburse)
+        
+        **Documentation:** [docs.benestad.net](https://docs.benestad.net/invoice)
+        
+    currencies:
+      USD: United States dollar
+      THB: Thai baht
+    # FX rate modal messages ({foreign} = foreign currency name, {base} = base currency name)
+    fx-rate-message: "You have selected an expense in a {foreign}."
+    fx-rate-message-other: "You have selected an expense in a {foreign}."
+
+    ui:
+      subtitle: " "
+      staff: "Staff"
+      period-from: "Period from"
+      period-to: "Period to"
+      base-currency: "Base currency"
+      ph-fullname: "Full name"
+      new-form: "New form"
+      expenses: "Expenses"
+      save: "Save"
+      validate: "Validate"
+      download: "Download reimbursement form"
+      item: "Item"
+      ph-item-name: "Item / project / travel name"
+      remove: "Remove"
+      add-line: "+ Add line"
+      date: "Date"
+      vendor: "Vendor"
+      ph-vendor: "Vendor name"
+      currency: "Currency"
+      fx-rate: "FX rate"
+      ph-other-cur: "e.g. THB"
+      description: "Description"
+      receipt: "Receipt"
+      amount: "Amount"
+      account: "Account"
+      select-account: "Select account"
+      program: "Program"
+      select-program: "Select program"
+      ph-specify-program: "Specify program"
+      add-program: "+ Add program"
+      remove-line: "Remove line"
+      reason-no-receipt: "Reason for no receipt"
+      ph-no-receipt: "Explain why there is no receipt"
+      add-receipt: "+ Add receipt"
+      opt-yes: "Yes"
+      opt-no: "No"
+      total: "Total:"
+      cancel: "Cancel"
+      ok: "OK"
+      confirm-new-form: "Yes, start new form"
+      msg-new-form: "This will clear all current form data and start a fresh form. Are you sure?"
+      msg-date-outside: "The date is outside the claim period. You can continue, but it will be flagged on the form."
+      msg-saved: "Form saved in this browser. The data will be visible next time you visit in <strong>this browser on this device</strong>. Clearing your browser history or cache will remove it."
+      msg-entry: "This form saves your input in the browser. As long as you do not clear your browser history or cache, the information is preserved on your next visit."
+      msg-entry-noreceipt: "Note: PDFs and images cannot be saved in the browser. Do not attach receipts until you are ready to generate and submit the form."
+      val-fix: "Please fix the following:"
+      val-ok-head: "All good."
+      val-ok-body: "The form is ready to download."
+      val-staff: "Staff name is required."
+      val-period: "Period dates are required."
+      val-add-item: "Add at least one expense item."
+      val-item-name: "Item {n}: name is required."
+      val-item-line: "Item {n}: add at least one line."
+      val-date: "Item {i}, line {l}: date is required."
+      val-desc: "Item {i}, line {l}: description is required."
+      val-vendor: "Item {i}, line {l}: vendor is required."
+      val-amount: "Item {i}, line {l}: amount must be a positive number."
+      val-fx: "Item {i}, line {l}: FX rate must be a positive number."
+      val-account: "Item {i}, line {l}: account is required."
+      val-program: "Item {i}, line {l}: program is required."
+      val-program-sel: "Item {i}, line {l}: program {p} selection is required."
+      val-program-other: "Item {i}, line {l}: please specify program {p}."
+      val-percent: "Item {i}, line {l}: percent for program {p} must be a positive number."
+      val-percent-total: "Item {i}, line {l}: program percentages must total 100% (currently {t}%)."
+      val-receipt: 'Item {i}, line {l}: upload at least one receipt, or set Receipt to "{no}".'
+      val-no-receipt: "Item {i}, line {l}: explain why there is no receipt."
+
+      period: "Period"
+      pdf-title: "REIMBURSEMENT FORM"
+      pdf-total-claim: "Total reimbursement claim"
+      pdf-see-receipt: "See page {n} for receipt"
+      pdf-footer: "Reimbursement form"
+      pdf-printed: "Printed"
+      pdf-page: "Page {i}/{n}"
+

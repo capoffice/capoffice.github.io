@@ -1,0 +1,239 @@
+# =============================================================================
+# Timesheet App — Configuration
+# =============================================================================
+
+# Organization
+organization: People Serving People Foundation               # leave blank to show kBenestad wordmark
+logo: yes                     # yes|no — if yes, loads assets/logo.png or logo.jpg
+logo-maxwidth: 7.5           # cm — maximum logo width on PDF
+tagline:                     # subtitle shown below org name
+
+# Page setup
+page-size: A4                # A4 or letter
+
+# PDF output language: default (the first defined language) or user-selected (follow the UI)
+output-language: default
+
+# Typography
+# Standard fonts: Helvetica, Times, Courier (plus Bold/Italic variants)
+# Custom: place a .ttf file in assets/ and use the filename (e.g. "assets/MyFont.ttf")
+font-body: Helvetica
+font-heading: Helvetica
+font-monospace: Courier
+font-size: 10                # base font size in pt for PDF
+
+# Branding
+accent-colour: "#2f6fed"
+
+# Form text (appears on PDF)
+footer: "Timesheet"
+
+muted-background: yes
+needssignature: yes
+default-work-code: REG
+
+# Billing codes — offered in the "Billing code" dropdown next to the period.
+# The dropdown always starts with "Do not use" and "Use multiple"; the codes
+# below follow. "Do not use" hides billing codes everywhere; a single code is
+# printed in the PDF header; "Use multiple" adds a per-row Billing code column
+# and splits the summary by billing code.
+billing-codes:
+  - "600 - RPP-CDA"
+  - "601 - CSD-VLT"
+  - "603 - RPP-LA"
+  - "608 - CSD-GF"
+  - "645 - RPP-BF-II"
+  - "646 - CSD-FH-II"
+  - "Local Fund - ICC"
+  - "Local Fund - SAWF"
+  - "Local Fund - APRRN"
+
+employee-types:
+  - code: hourly
+    display: "Hourly"
+    prefilled: non-working
+
+  - code: monthly
+    display: "Monthly"
+    prefilled: working
+
+  - code: freelance
+    display: "Freelance"
+    prefilled: non-working
+
+workdays: [Mon, Tue, Wed, Thu, Fri]
+workhours-from: "09:00"
+workhours-to: "17:00"
+
+holidays:
+  - date: "2026-01-01"
+  - date: "2026-03-03"
+  - date: "2026-04-06"
+  - date: "2026-04-13"
+  - date: "2026-04-14"
+  - date: "2026-04-15"
+  - date: "2026-05-01"
+  - date: "2026-06-03"
+  - date: "2026-07-28"
+  - date: "2026-08-12"
+  - date: "2026-10-13"
+  - date: "2026-10-23"
+  - date: "2026-12-10"
+  - date: "2026-12-25"
+  
+
+codes:
+  - code: NON
+    counthours: no
+    lockstate: locked
+    employee-types: [hourly, freelance]
+    colour-border: "#393939"
+    colour-bg: "#d7d7d7"
+
+  - code: REG
+    counthours: yes
+    lockstate: unlocked
+    employee-types: [monthly, hourly, freelance]
+    colour-border: "#0078d7"
+    colour-bg: "#cce4f7"
+
+  - code: PPT
+    counthours: yes
+    lockstate: locked
+    employee-types: [monthly, hourly]
+    colour-border-fullday: "#ed616f"
+    colour-bg-fullday: "#ffd9d9"
+    colour-border-partialday: "#ffb900"
+    colour-bg-partialday: "#fff1cc"
+
+  - code: OTH
+    counthours: yes
+    lockstate: unlocked
+    employee-types: [monthly, hourly]
+    colour-border: "#a4252c"
+    colour-bg: "#edd4d5"
+
+  - code: UNP
+    counthours: yes
+    lockstate: locked
+    employee-types: [monthly]
+    colour-border: "#393939"
+    colour-bg: "#d7d7d7"
+
+  - code: HOL
+    counthours: yes
+    lockstate: locked
+    employee-types: [monthly, hourly, freelance]
+    colour-border: "#8cbd18"
+    colour-bg: "#e8f2d1"
+
+# ── Localisation ──────────────────────────────────────────────────────────────
+localisation:
+  default-language: en
+
+  # ── Language declarations ──────────────────────────────────────────────────
+  languages:
+    - code: en
+      display: "English"
+
+  # ── English ────────────────────────────────────────────────────────────────
+  en:
+    about:
+      title: "About Timesheet"
+      button: "Close"
+      content: |
+        Please enter your information in the boxes below. Please note the following:
+        
+        - Clicking `New timesheet` clears all information
+        - Of you complete the timesheet before the last day of the month, please set the month range manually.
+        - The time defaults to 09:00-17:00. If you enter more than one entry per day (e.g., because you took half the day off), please first add all the entries, and change the time once you're finished - otherwise each entry will jump back to the default setting.
+        - Sign on your computer/phone or upload a signature at the bottom of this form.
+        - Submit the saved PDF form through the Teams approval flow for invoices, timesheets, and reimbursements.
+    holidays:
+      "2026-01-01": "New Year's Day"
+      "2026-03-03": "Chakri Memorial Day"
+      "2026-04-06": "Songkran"
+      "2026-04-13": "Songkran"
+      "2026-04-14": "Songkran"
+      "2026-04-15": "Songkran"
+      "2026-05-01": "Labour Day"
+      "2026-06-03": "Queen Suthida's birthday"
+      "2026-07-28": "King Vajiralongkorn's birthday"
+      "2026-08-12": "Queen Sirikit's birthday (Mother's Day)"
+      "2026-10-13": "King Bhumibol Memorial Day"
+      "2026-10-23": "Chulalongkorn Memorial Day"
+      "2026-12-10": "Constitution Day"
+      "2026-12-25": "Christmas Day"
+      
+    codes:
+      NON: "Non-working day"
+      REG:
+        display: "Regular"
+        hint: "Please describe your activities"
+      PPT: "PPT"
+      OTH:
+        display: "Other paid leave"
+        hint: "Please enter type of leave"
+      UNP: "Unpaid leave"
+      HOL: "Holiday"
+    ui:
+      employee-type-label: "Employee type"
+      option-salaried: "Salaried"
+      option-hourly: "Hourly"
+      language-label: "Language"
+      period-label: "Period"
+      employee-label: "Employee"
+      col-date: "Date"
+      col-time-in: "Time in"
+      col-time-out: "Time out"
+      col-code: "Code"
+      col-description: "Description"
+      col-hours: "Hours"
+      total-hours: "Total hours"
+      total-hours-decimal: "Total hours (decimal - transfer to invoice)"
+      of-which: "Of which"
+      note-unpaid: "{x} hours of unpaid leave registered out of {y} total.\nMonthly pay quantity: {q}"
+      btn-validate: "Validate"
+      btn-generate: "Generate Timesheet"
+      btn-new: "New Timesheet"
+      unlock-label: "Unlock"
+      val-employee-required: "Employee name is required"
+      val-time-order: "Time out must be after time in"
+      val-desc-required: "Description is required"
+      val-time-overlap: "Time ranges overlap on this day"
+      val-hours-exceed: "Daily hours exceed standard day length"
+      val-code-empty: "Code is not set on a workday row"
+      new-confirm: "This will clear all current timesheet data and start a fresh form. Your name, employee type, and language preference will be kept.<br><br>Are you sure?"
+      period-to: "to"
+      generating: "Generating PDF…"
+      signature-employee: "Employee signature"
+      signature-authorised: "Authorised signature"
+      signature-date: "Date"
+      pdf-title: "TIMESHEET"
+      pdf-employee: "Employee"
+      pdf-period: "Period"
+      pdf-type: "Type"
+      confirm-title: "Confirm"
+      btn-cancel: "Cancel"
+      daily-entries: "Daily entries"
+      btn-save: "Save"
+      btn-saved: "Saved ✓"
+      val-ok-title: "All good."
+      val-ok-body: "The form is ready to download."
+      val-errors-title: "Errors — fix before generating:"
+      val-warnings-title: "Warnings:"
+      weekend: "Weekend"
+      summary: "Summary"
+      billing-label: "Billing code"
+      billing-none: "Do not use"
+      billing-multiple: "Use multiple"
+      billing-unassigned: "Unassigned"
+      billing-select: "Select…"
+      col-billing: "Billing code"
+      pdf-billing: "Billing code"
+      val-billing-required: "Billing code is required"
+      sum-hhmm: "HH:MM"
+      sum-decimal: "Decimal"
+      sum-decimal-hint: "Decimal hours — transfer to invoice"
+      sum-total: "Total"
+      sum-billing-codes: "Billing codes"
