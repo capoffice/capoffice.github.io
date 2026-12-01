@@ -115,9 +115,10 @@ charge-to:
 
 # ── Predefined products / services ────────────────────────────────────────────
 products:
-  - code: IP-RECEPTION
+  - code: IP-HR
     uom: HR
     price: 100.00
+    details-line: yes
   - code: TRANSPORTATION
     uom: DY
     price: 200.00
@@ -132,19 +133,6 @@ products:
     uom: LS
     qty: 1
     price: 0.00
-  - code: IP-HR
-    uom: HR
-    qty: 1
-    price: 100.00
-    details-line: yes
-  - code: IP-LUNCH
-    uom: EA
-    qty: 1
-    price: 80.00
-  - code: IP-TRANSPORTATION
-    uom: EA
-    qty: 1
-    price: 200.00
   - code: PIT
     uom: LS
     qty: 1
@@ -199,8 +187,7 @@ localisation:
       MO: Month
       LS: Lump Sum
     products:    
-      IP-RECEPTION: Interpreter stipend
-      IP-HR: Interpreter per
+      IP-HR: Interpreter stipend
       TRANSPORTATION: Transport stipend
       LUNCH: Lunch stipend
       LA-MONTH: Legal advisor stipend
