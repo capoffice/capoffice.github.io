@@ -110,7 +110,7 @@ charge-to:
 
 # ── Project codes ──────────────────────────────────────────────────────────────
 # General project codes for all recipients
-#project-codes:
+# project-codes:
 #  - ###NONE DEFINED 
 
 # ── Predefined products / services ────────────────────────────────────────────
@@ -132,6 +132,19 @@ products:
     uom: LS
     qty: 1
     price: 0.00
+  - code: IP-HR
+    uom: HR
+    qty: 1
+    price: 100.00
+    details-line: yes
+  - code: IP-LUNCH
+    uom: EA
+    qty: 1
+    price: 80.00
+  - code: IP-TRANSPORTATION
+    uom: EA
+    qty: 1
+    price: 200.00
   - code: PIT
     uom: LS
     qty: 1
@@ -139,6 +152,8 @@ products:
   - code: SSOC
     uom: LS
     qty: 1
+    code: IP
+    uom:
 
 # ── Foreign currency options ───────────────────────────────────────────────────
 currencies:
@@ -185,6 +200,7 @@ localisation:
       LS: Lump Sum
     products:    
       IP-RECEPTION: Interpreter stipend
+      IP-HR: Interpreter per
       TRANSPORTATION: Transport stipend
       LUNCH: Lunch stipend
       LA-MONTH: Legal advisor stipend
