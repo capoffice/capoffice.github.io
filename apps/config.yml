@@ -20,7 +20,7 @@ apps:
     description: Generate expense reports
   - name: Timesheet
     href: timesheet/
-    description: Timesheets by employee type with signatures
+    description: Timesheets by employee type with signaturesz
 # External links (open in a new tab)
 links:
   - name: Website
